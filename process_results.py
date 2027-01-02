@@ -44,9 +44,12 @@ def truncate(text, maxlength=500):
     return text
 
 
+FEATURES = {"tests": ["results_per_test", "task_ids"]}
+
+
 def process_results(filepath, task_map=None):
     task_map = task_map or {}
-    output = {"version": 3, "status": "pass", "message": None, "tests": []}
+    output = {"features": FEATURES, "status": "pass", "message": None, "tests": []}
     pattern = r"(?m)^((?P<file>.*_test\.c):\d+:(?P<name>\w+):(?P<status>PASS|FAIL)(?:: (?P<message>.*))?)$"
     text = filepath.read_text()
     for match in re.finditer(pattern, text):
